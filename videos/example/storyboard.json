@@ -1,0 +1,37 @@
+{
+  "title": "Rosterly: intramural rosters from a phone",
+  "max_seconds": 180,
+  "_about": "A made-up sample so you can see a whole video before you make yours. Rosterly is an imaginary app, so its screens are drawn as slides. In your video, the walkthrough scenes use real screenshots of your live site from shots/.",
+  "scenes": [
+    {
+      "beat": "hook",
+      "say": "Every fall, our intramural office types in forty team rosters by hand. That's twenty minutes a team. By the end of this video, you'll watch a captain do it from her phone in under two minutes.",
+      "show": [{"step": 1}, {"step": 2, "at": 0.45}]
+    },
+    {
+      "beat": "body",
+      "say": "Here's how it works today. A captain texts a list of names to the office. Then somebody copies every name into a spreadsheet... and fixes the typos later.",
+      "show": [{"step": 3}, {"step": 4, "at": 0.5}]
+    },
+    {
+      "beat": "payoff",
+      "say": "Now watch Maya. She's a team captain. She signs in on her phone and picks her team. She adds ten players and taps submit. It took her one minute and forty seconds, and the office didn't type a thing.",
+      "show": [{"step": 5}, {"step": 6, "at": 0.35}, {"step": 7, "at": 0.7}]
+    },
+    {
+      "beat": "section",
+      "say": "I'm Jordan, and I built the roster side. Every player is a row that points at a team. If you try to delete a team that still has players, the database won't let you. I set it up that way after I lost a whole test team.",
+      "show": [{"step": 8}]
+    },
+    {
+      "beat": "section",
+      "say": "I'm Priya. I built the office view. It reads the same tables Maya just filled in, so nobody re-types anything. I also added a chart of sign-ups by week. It showed us the rush comes on Sunday nights.",
+      "show": [{"step": 9}]
+    },
+    {
+      "beat": "close",
+      "say": "Next, we'd add a reminder email for captains who haven't submitted yet. If you run a league, try it with one team this week and tell us what broke.",
+      "show": [{"step": 10}]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+  The slide deck for one video. snap.py photographs each slide at 1920x1080 by opening
+  deck.html?step=N&capture=1, so every slide is a <section class="plate" data-step="N">.
+  Open this file in a browser to see all the slides stacked as one page.
+
+  The look (Dr. Marshall's video standards):
+    - ONE big simple picture per slide, with a short headline above it.
+    - ONE accent phrase in the headline: wrap it in <em>.
+    - A dotted backdrop, navy background, gold for the one thing that matters.
+    - Almost no other words. Draw the idea; don't write it out.
+    - One new thing per slide, so the picture changes every 4 to 6 seconds.
+    - Never another company's logo or mascot.
+
+  The parts:
+    .headline     a few words; <em> is the accent phrase
+    .art          one inline SVG drawing, centred
+    .list         numbered items; data-on="N" on the plate lights item N
+    [data-part]   pieces of a drawing that appear over several slides:
+                  data-build="N" on the plate shows parts 1..N
+    data-same-as  copy another slide's contents (use it with data-build)
+
+  Screenshots of your live site don't go here. Put them in shots/ and use
+  {"image": "shots/name.png"} in storyboard.json.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root {
+  --bg: #0f1b2d; --dots: #213656; --surface: #1d3150; --side: #16263d; --line: #08111e;
+  --fg: #eaf0f7; --muted: #9fb3c8; --dim: #3d5576; --blue: #5aaef2; --screen: #2f6aa3;
+  --accent: #ffcc00; --mark: rgba(255, 204, 0, .18);
+  --display: "Bricolage Grotesque", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 600 1rem/1.4 var(--display);
+  padding: 2rem 16px 4rem }
+.page-head { max-width: 60rem; margin: 0 auto 2rem }
+.page-head h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 .4rem; font-weight: 800 }
+.page-head p { color: var(--muted); margin: 0; font-weight: 400; font-family: var(--body) }
+
+.plate { max-width: 60rem; margin: 0 auto 1.5rem; aspect-ratio: 16 / 9; background: var(--bg);
+  border-radius: 14px; position: relative; overflow: hidden; font-size: clamp(8px, 1.6vw, 16px);
+  display: flex; flex-direction: column; align-items: center; padding: 3.2% 4% 2%;
+  outline: 1px solid var(--dim) }
+.plate::before { content: ""; position: absolute; inset: 38% 0 0 0; z-index: 0;
+  background: radial-gradient(circle, var(--dots) 1.8px, transparent 2.2px) 0 0 / 12px 12px;
+  -webkit-mask: linear-gradient(to bottom, transparent 0, #000 22%);
+          mask: linear-gradient(to bottom, transparent 0, #000 22%);
+  clip-path: polygon(0 18%, 8% 14%, 14% 20%, 22% 8%, 30% 16%, 38% 6%, 47% 14%, 55% 4%, 63% 12%,
+    71% 2%, 79% 12%, 86% 6%, 93% 14%, 100% 8%, 100% 100%, 0 100%) }
+.plate > * { position: relative; z-index: 1 }
+
+.headline { font-size: 3.6em; font-weight: 800; letter-spacing: -.02em; line-height: 1.05;
+  margin: 0; text-align: center; text-wrap: balance; max-width: 22em }
+.headline em { font-style: normal; color: var(--accent) }
+.art { flex: 1; width: 100%; display: grid; place-items: center; min-height: 0 }
+.art svg { height: 100%; max-height: 34em; width: auto; max-width: 100%; overflow: visible }
+.art svg .o { stroke: var(--line); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round }
+.art svg .top { fill: var(--surface) }
+.art svg .side { fill: var(--side) }
+.art svg .acc { fill: var(--accent) }
+.art svg .fg { fill: var(--fg) }
+.art svg .dim { fill: var(--dim) }
+.art svg text { font-family: var(--display); font-weight: 800; fill: var(--fg) }
+[data-part] { opacity: 0 }
+
+.list { list-style: none; margin: auto 0; padding: 0; display: grid; gap: .5em; font-size: 2.8em; font-weight: 800 }
+.list li { display: flex; gap: .6em; align-items: baseline; color: var(--dim) }
+.list li span { font: 400 .5em var(--mono) }
+.list li.on { color: var(--fg) }
+.list li.on span { color: var(--accent) }
+
+/* capture mode: one slide fills the 1920x1080 frame */
+html.capture body { padding: 0; height: 100vh; overflow: hidden }
+html.capture .page-head, html.capture .plate:not(.shown) { display: none }
+html.capture .plate { max-width: none; width: 100vw; height: 100vh; margin: 0; border-radius: 0;
+  outline: none; font-size: 22px; padding: 50px 140px 60px 140px }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>Our project video</h1>
+  <p>The slides from our video, in order.</p>
+</header>
+
+<!-- slides 1-2: the hook, drawn. A tile with a road to a flag; slide 2 adds the marker. -->
+<section class="plate" data-step="1" data-build="1">
+  <h2 class="headline">TODO: the problem, <em>in five words</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 420" aria-hidden="true">
+      <path class="o side" d="M40 210 L350 365 L350 405 L40 250 Z"/>
+      <path class="o side" d="M660 210 L350 365 L350 405 L660 250 Z"/>
+      <path class="o top" d="M350 55 L660 210 L350 365 L40 210 Z"/>
+      <path class="o" fill="none" stroke-width="44" d="M150 205 C 230 270, 300 270, 350 230 S 470 150, 560 205"/>
+      <path fill="none" stroke="var(--dim)" stroke-width="34" stroke-linecap="round" d="M150 205 C 230 270, 300 270, 350 230 S 470 150, 560 205"/>
+      <path fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="12 12" d="M150 205 C 230 270, 300 270, 350 230 S 470 150, 560 205"/>
+      <line class="o" x1="560" y1="205" x2="560" y2="110"/>
+      <path class="o acc" d="M560 110 L610 124 L560 140 Z"/>
+      <g data-part="2"><rect class="o acc" x="232" y="200" width="44" height="44" rx="10"/></g>
+    </svg>
+  </div>
+</section>
+<section class="plate" data-step="2" data-build="2" data-same-as="1"></section>
+
+<!-- slide 3: a numbered list. Copy it and move data-on to light the next item. -->
+<section class="plate" data-step="3" data-on="1">
+  <h2 class="headline">Who built <em>what</em></h2>
+  <ol class="list">
+    <li><span>01</span>TODO: partner A's part</li>
+    <li><span>02</span>TODO: partner B's part</li>
+  </ol>
+</section>
+<section class="plate" data-step="4" data-on="2">
+  <h2 class="headline">Who built <em>what</em></h2>
+  <ol class="list">
+    <li><span>01</span>TODO: partner A's part</li>
+    <li><span>02</span>TODO: partner B's part</li>
+  </ol>
+</section>
+
+<!-- slide 5: the close, drawn. -->
+<section class="plate" data-step="5">
+  <h2 class="headline">Next, <em>TODO</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 500 360" aria-hidden="true">
+      <path class="o side" d="M60 190 L250 285 L250 315 L60 220 Z"/>
+      <path class="o side" d="M440 190 L250 285 L250 315 L440 220 Z"/>
+      <path class="o top" d="M250 95 L440 190 L250 285 L60 190 Z"/>
+      <line class="o" x1="250" y1="190" x2="250" y2="40"/>
+      <path class="o acc" d="M250 40 L330 62 L250 86 Z"/>
+    </svg>
+  </div>
+</section>
+
+<script>
+(function () {
+  document.querySelectorAll(".plate[data-same-as]").forEach(function (p) {
+    var src = document.querySelector('.plate[data-step="' + p.dataset.sameAs + '"]');
+    if (src) p.innerHTML = src.innerHTML;
+  });
+  document.querySelectorAll(".plate[data-build]").forEach(function (p) {
+    p.querySelectorAll("[data-part]").forEach(function (el) {
+      el.style.opacity = +el.dataset.part <= +p.dataset.build ? 1 : 0;
+    });
+  });
+  document.querySelectorAll(".plate[data-on]").forEach(function (p) {
+    p.querySelectorAll(".list li").forEach(function (li, i) {
+      li.classList.toggle("on", i + 1 === +p.dataset.on);
+    });
+  });
+  var q = new URLSearchParams(location.search);
+  if (q.get("capture") !== "1") return;
+  document.documentElement.classList.add("capture");
+  var el = document.querySelector('.plate[data-step="' + q.get("step") + '"]');
+  if (el) el.classList.add("shown");
+})();
+</script>
+</body>
+</html>

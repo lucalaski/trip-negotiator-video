@@ -1,0 +1,23 @@
+{
+  "_note": "Voice and model settings. Changing voice_id, model_id or voice_settings means every scene gets voiced again next time (new credits). Run python3 scripts/doctor.py after any change.",
+  "api_key_env": "ELEVENLABS_API_KEY",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "_voice_note": "Brian, one of ElevenLabs' library voices. To use another, open the Voices page on elevenlabs.io, pick a voice, copy its ID and paste it here.",
+  "model_id": "eleven_multilingual_v2",
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
+  "output_format": "mp3_44100_128",
+  "credits_per_char": {"eleven_multilingual_v2": 1.0, "eleven_flash_v2_5": 0.5, "eleven_turbo_v2_5": 0.5, "default": 1.0},
+  "words_per_minute": 150,
+  "max_seconds": 180,
+  "join_max_seconds": 300,
+  "scene_gap": 0.4,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "background": "0x0f1b2d",
+  "caption_words": 12,
+  "pronounce": {
+    "_note": "When the voice says a word wrong, add a respelling here, never in the script. The script is also the captions.",
+    "gunicorn": "gunnycorn"
+  }
+}

@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- The example's slides. See templates/deck.html for how a deck works. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosterly Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root {
+  --bg: #0f1b2d; --dots: #213656; --surface: #1d3150; --side: #16263d; --line: #08111e;
+  --fg: #eaf0f7; --muted: #9fb3c8; --dim: #3d5576; --blue: #5aaef2; --screen: #2f6aa3;
+  --accent: #ffcc00; --mark: rgba(255, 204, 0, .18);
+  --display: "Bricolage Grotesque", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 600 1rem/1.4 var(--display);
+  padding: 2rem 16px 4rem }
+.page-head { max-width: 60rem; margin: 0 auto 2rem }
+.page-head h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 .4rem; font-weight: 800 }
+.page-head p { color: var(--muted); margin: 0; font-weight: 400; font-family: var(--body) }
+
+.plate { max-width: 60rem; margin: 0 auto 1.5rem; aspect-ratio: 16 / 9; background: var(--bg);
+  border-radius: 14px; position: relative; overflow: hidden; font-size: clamp(8px, 1.6vw, 16px);
+  display: flex; flex-direction: column; align-items: center; padding: 3.2% 4% 2%;
+  outline: 1px solid var(--dim) }
+.plate::before { content: ""; position: absolute; inset: 38% 0 0 0; z-index: 0;
+  background: radial-gradient(circle, var(--dots) 1.8px, transparent 2.2px) 0 0 / 12px 12px;
+  -webkit-mask: linear-gradient(to bottom, transparent 0, #000 22%);
+          mask: linear-gradient(to bottom, transparent 0, #000 22%);
+  clip-path: polygon(0 18%, 8% 14%, 14% 20%, 22% 8%, 30% 16%, 38% 6%, 47% 14%, 55% 4%, 63% 12%,
+    71% 2%, 79% 12%, 86% 6%, 93% 14%, 100% 8%, 100% 100%, 0 100%) }
+.plate > * { position: relative; z-index: 1 }
+
+.headline { font-size: 3.6em; font-weight: 800; letter-spacing: -.02em; line-height: 1.05;
+  margin: 0; text-align: center; text-wrap: balance; max-width: 22em }
+.headline em { font-style: normal; color: var(--accent) }
+.art { flex: 1; width: 100%; display: grid; place-items: center; min-height: 0 }
+.art svg { height: 100%; max-height: 34em; width: auto; max-width: 100%; overflow: visible }
+.art svg .o { stroke: var(--line); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round }
+.art svg .top { fill: var(--surface) }
+.art svg .side { fill: var(--side) }
+.art svg .acc { fill: var(--accent) }
+.art svg .fg { fill: var(--fg) }
+.art svg .dim { fill: var(--dim) }
+.art svg text { font-family: var(--display); font-weight: 800; fill: var(--fg) }
+[data-part] { opacity: 0 }
+
+.list { list-style: none; margin: auto 0; padding: 0; display: grid; gap: .5em; font-size: 2.8em; font-weight: 800 }
+.list li { display: flex; gap: .6em; align-items: baseline; color: var(--dim) }
+.list li span { font: 400 .5em var(--mono) }
+.list li.on { color: var(--fg) }
+.list li.on span { color: var(--accent) }
+
+/* capture mode: one slide fills the 1920x1080 frame */
+html.capture body { padding: 0; height: 100vh; overflow: hidden }
+html.capture .page-head, html.capture .plate:not(.shown) { display: none }
+html.capture .plate { max-width: none; width: 100vw; height: 100vh; margin: 0; border-radius: 0;
+  outline: none; font-size: 22px; padding: 50px 140px 60px 140px }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>Rosterly</h1>
+  <p>The slides from the example video, in order. Rosterly is made up; in your video the walkthrough uses real screenshots of your site.</p>
+</header>
+
+<section class="plate" data-step="1" data-build="1">
+  <h2 class="headline">Forty rosters, <em>typed by hand</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 420" aria-hidden="true">
+      <g><rect class="o side" x="170" y="150" width="240" height="210" rx="8" transform="rotate(-8 290 255)"/></g>
+      <g><rect class="o top" x="190" y="130" width="240" height="210" rx="8" transform="rotate(-3 310 235)"/></g>
+      <g><rect class="o top" x="210" y="110" width="240" height="210" rx="8"/>
+        <rect class="dim" x="235" y="140" width="190" height="14" rx="7"/><rect class="dim" x="235" y="172" width="150" height="14" rx="7"/>
+        <rect class="dim" x="235" y="204" width="170" height="14" rx="7"/><rect class="dim" x="235" y="236" width="120" height="14" rx="7"/></g>
+      <text x="470" y="160" font-size="64">x40</text>
+      <g data-part="2"><circle class="o acc" cx="540" cy="290" r="70"/><circle class="o top" cx="540" cy="290" r="54"/>
+        <line class="o" x1="540" y1="290" x2="540" y2="250"/><line class="o" x1="540" y1="290" x2="572" y2="300"/>
+        <text x="490" y="400" font-size="38">20 min</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="plate" data-step="2" data-build="2" data-same-as="1"></section>
+
+<section class="plate" data-step="3">
+  <h2 class="headline">A captain <em>texts the names</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 440" aria-hidden="true">
+      <rect class="o side" x="262" y="18" width="190" height="400" rx="34"/>
+      <rect class="o top" x="250" y="10" width="190" height="400" rx="34"/>
+      <rect class="dim" x="268" y="48" width="154" height="320" rx="10"/>
+      <rect class="fg" x="320" y="24" width="50" height="8" rx="4"/>
+      <rect class="o acc" x="285" y="80" width="120" height="44" rx="16"/>
+      <rect class="o top" x="285" y="140" width="110" height="34" rx="14"/><rect class="o top" x="285" y="184" width="125" height="34" rx="14"/>
+      <rect class="o top" x="285" y="228" width="95" height="34" rx="14"/><rect class="o top" x="285" y="272" width="118" height="34" rx="14"/>
+    </svg>
+  </div>
+</section>
+
+<section class="plate" data-step="4">
+  <h2 class="headline">Then someone <em>re-types</em> them</h2>
+  <div class="art">
+    <svg viewBox="0 0 900 440" aria-hidden="true">
+      <rect class="o top" x="60" y="40" width="170" height="360" rx="30"/><rect class="dim" x="76" y="74" width="138" height="290" rx="8"/>
+      <rect class="acc" x="92" y="100" width="100" height="28" rx="12"/><rect class="fg" x="92" y="146" width="90" height="22" rx="10"/><rect class="fg" x="92" y="182" width="104" height="22" rx="10"/>
+      <path fill="none" stroke="var(--fg)" stroke-width="6" stroke-dasharray="16 14" d="M260 220 C 360 160, 460 160, 540 220"/>
+      <path class="o acc" d="M540 220 l-34 -6 l14 -26 Z"/>
+      <rect class="o top" x="570" y="90" width="290" height="260" rx="10"/>
+      <g fill="var(--dim)"><rect x="590" y="112" width="250" height="30"/><rect x="590" y="152" width="250" height="30"/><rect x="590" y="192" width="250" height="30"/><rect x="590" y="232" width="250" height="30"/><rect x="590" y="272" width="250" height="30"/></g>
+      <rect class="o acc" x="700" y="190" width="60" height="34" rx="4"/>
+    </svg>
+  </div>
+</section>
+
+<section class="plate" data-step="5">
+  <h2 class="headline">Maya <em>signs in</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 440" aria-hidden="true">
+      <rect class="o side" x="262" y="18" width="190" height="400" rx="34"/>
+      <rect class="o top" x="250" y="10" width="190" height="400" rx="34"/>
+      <rect class="dim" x="268" y="48" width="154" height="320" rx="10"/>
+      <rect class="fg" x="320" y="24" width="50" height="8" rx="4"/>
+      <rect class="fg" x="290" y="110" width="110" height="26" rx="8"/><rect class="o top" x="285" y="160" width="120" height="40" rx="10"/>
+      <rect class="o top" x="285" y="214" width="120" height="40" rx="10"/><rect class="o acc" x="285" y="280" width="120" height="44" rx="14"/>
+    </svg>
+  </div>
+</section>
+
+<section class="plate" data-step="6">
+  <h2 class="headline">She adds <em>ten players</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 440" aria-hidden="true">
+      <rect class="o side" x="262" y="18" width="190" height="400" rx="34"/>
+      <rect class="o top" x="250" y="10" width="190" height="400" rx="34"/>
+      <rect class="dim" x="268" y="48" width="154" height="320" rx="10"/>
+      <rect class="fg" x="320" y="24" width="50" height="8" rx="4"/>
+      <rect class="acc" x="282" y="62" width="110" height="20" rx="8"/><rect class="acc" x="282" y="91" width="126" height="20" rx="8"/><rect class="acc" x="282" y="120" width="126" height="20" rx="8"/><rect class="acc" x="282" y="149" width="110" height="20" rx="8"/><rect class="acc" x="282" y="178" width="126" height="20" rx="8"/><rect class="acc" x="282" y="207" width="126" height="20" rx="8"/><rect class="acc" x="282" y="236" width="110" height="20" rx="8"/><rect class="acc" x="282" y="265" width="126" height="20" rx="8"/><rect class="acc" x="282" y="294" width="126" height="20" rx="8"/><rect class="fg" x="282" y="323" width="110" height="20" rx="8"/>
+    </svg>
+  </div>
+</section>
+
+<section class="plate" data-step="7">
+  <h2 class="headline">Done in <em>1:40</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 440" aria-hidden="true">
+      <rect class="o side" x="262" y="18" width="190" height="400" rx="34"/>
+      <rect class="o top" x="250" y="10" width="190" height="400" rx="34"/>
+      <rect class="dim" x="268" y="48" width="154" height="320" rx="10"/>
+      <rect class="fg" x="320" y="24" width="50" height="8" rx="4"/>
+      <circle class="o acc" cx="345" cy="190" r="60"/><path fill="none" stroke="var(--line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M318 192 l20 20 l36 -40"/>
+      <rect class="fg" x="300" y="280" width="90" height="22" rx="10"/>
+    </svg>
+  </div>
+</section>
+
+<section class="plate" data-step="8">
+  <h2 class="headline">Jordan: <em>the roster tables</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 800 420" aria-hidden="true">
+      <rect class="o top" x="60" y="80" width="250" height="250" rx="14"/><rect class="acc" x="60" y="80" width="250" height="56" rx="14"/>
+      <text x="100" y="120" font-size="34" style="fill:var(--line)">teams</text>
+      <rect class="dim" x="84" y="160" width="200" height="22" rx="8"/><rect class="dim" x="84" y="200" width="160" height="22" rx="8"/>
+      <rect class="o top" x="490" y="40" width="250" height="330" rx="14"/><rect class="side" x="490" y="40" width="250" height="56" rx="14"/>
+      <text x="520" y="80" font-size="34">players</text>
+      <g fill="var(--dim)"><rect x="514" y="120" width="200" height="22" rx="8"/><rect x="514" y="160" width="170" height="22" rx="8"/><rect x="514" y="200" width="190" height="22" rx="8"/><rect x="514" y="240" width="150" height="22" rx="8"/></g>
+      <path fill="none" stroke="var(--fg)" stroke-width="6" stroke-dasharray="14 12" d="M490 200 C 420 200, 380 200, 310 200"/>
+      <rect class="o acc" x="370" y="250" width="60" height="50" rx="8"/><path class="o" fill="none" d="M382 250 v-18 a18 18 0 0 1 36 0 v18"/>
+    </svg>
+  </div>
+</section>
+
+<section class="plate" data-step="9">
+  <h2 class="headline">Priya: <em>the office view</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 420" aria-hidden="true">
+      <line class="o" x1="80" y1="360" x2="640" y2="360"/><line class="o" x1="80" y1="360" x2="80" y2="40"/>
+      <rect class="o top" x="120" y="280" width="70" height="80"/><rect class="o top" x="220" y="240" width="70" height="120"/>
+      <rect class="o top" x="320" y="250" width="70" height="110"/><rect class="o top" x="420" y="210" width="70" height="150"/>
+      <rect class="o acc" x="520" y="80" width="70" height="280"/>
+      <text x="508" y="404" font-size="30">Sun</text>
+    </svg>
+  </div>
+</section>
+
+<section class="plate" data-step="10">
+  <h2 class="headline">Next: <em>reminders</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 500 380" aria-hidden="true">
+      <path class="o acc" d="M250 50 c-70 0 -100 60 -100 120 v70 l-30 40 h260 l-30 -40 v-70 c0 -60 -30 -120 -100 -120 Z"/>
+      <circle class="o top" cx="250" cy="310" r="28"/><rect class="o top" x="236" y="26" width="28" height="30" rx="12"/>
+    </svg>
+  </div>
+</section>
+
+<script>
+(function () {
+  document.querySelectorAll(".plate[data-same-as]").forEach(function (p) {
+    var src = document.querySelector('.plate[data-step="' + p.dataset.sameAs + '"]');
+    if (src) p.innerHTML = src.innerHTML;
+  });
+  document.querySelectorAll(".plate[data-build]").forEach(function (p) {
+    p.querySelectorAll("[data-part]").forEach(function (el) {
+      el.style.opacity = +el.dataset.part <= +p.dataset.build ? 1 : 0;
+    });
+  });
+  document.querySelectorAll(".plate[data-on]").forEach(function (p) {
+    p.querySelectorAll(".list li").forEach(function (li, i) {
+      li.classList.toggle("on", i + 1 === +p.dataset.on);
+    });
+  });
+  var q = new URLSearchParams(location.search);
+  if (q.get("capture") !== "1") return;
+  document.documentElement.classList.add("capture");
+  var el = document.querySelector('.plate[data-step="' + q.get("step") + '"]');
+  if (el) el.classList.add("shown");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "title": "TODO: your project's name",
+  "max_seconds": 180,
+  "_how": "One scene per idea. `say` is what the voice says. `show` is what's on screen: {\"step\": N} is slide N from deck.html, {\"image\": \"shots/x.png\"} is a screenshot of your live site. `at` is how far into the scene's narration a picture appears (0.5 = halfway). Target: hook 20 s, walkthrough 1 min, each partner 30 s, close 15 s. About 150 words is a minute.",
+  "scenes": [
+    {
+      "beat": "hook",
+      "say": "TODO: the problem and who has it, with the cost in real numbers. Then the promise of what they'll see by the end. Under 40 words.",
+      "show": [{"step": 1}, {"step": 2, "at": 0.5}]
+    },
+    {
+      "beat": "body",
+      "say": "TODO: the walkthrough, part 1. One person with the problem opens your live site. Say what they do, in order, as it appears on screen.",
+      "show": [{"image": "shots/TODO-first-screen.png"}, {"image": "shots/TODO-second-screen.png", "at": 0.5}]
+    },
+    {
+      "beat": "payoff",
+      "say": "TODO: the walkthrough, part 2. They finish the task, and the problem from the hook is gone. Give the real number from your success test.",
+      "show": [{"image": "shots/TODO-done-screen.png"}]
+    },
+    {
+      "beat": "section",
+      "say": "TODO: partner A writes this scene. I'm (name), and I built (component). One decision you made and why.",
+      "show": [{"step": 3}]
+    },
+    {
+      "beat": "section",
+      "say": "TODO: partner B writes this scene. I'm (name), and I built (component). One thing that went wrong and how you found it.",
+      "show": [{"step": 4}]
+    },
+    {
+      "beat": "close",
+      "say": "TODO: what you'd build next, in one or two sentences.",
+      "show": [{"step": 5}]
+    }
+  ]
+}

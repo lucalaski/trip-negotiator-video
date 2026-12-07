@@ -1,0 +1,31 @@
+{
+  "_note": "What scripts/lint.py checks your narration against. voice.py refuses to spend credits while any 'block' finding is left. These are the measured habits that make a script sound machine-written. Sources: Pangram, 'Signs of AI writing' (https://www.pangram.com/signs-of-ai-writing); Wikipedia, 'Signs of AI writing'; the Content Marketing Institute and Wistia scripting guides. Passing the linter doesn't prove it sounds like you. Read it aloud.",
+  "rules": [
+    {"id": "not-x-but-y", "severity": "block", "kind": "regex",
+     "patterns": ["\\bnot (just|only|merely|simply)\\b", "\\bit'?s not [^.?!]{1,60}[,;:—–-]\\s*it'?s\\b", "\\bnot [^.?!]{1,40}, but\\b", "\\bisn'?t (just|only) [^.?!]{1,40}[,;:—–-]"],
+     "reason": "'Not just X, Y' and 'it's not X, it's Y' are the most-cited machine habit. Say the positive thing plainly."},
+    {"id": "stock-phrase", "severity": "block", "kind": "phrases",
+     "phrases": ["delve", "tapestry", "testament", "pivotal", "showcase", "foster", "seamless", "game-changer", "game changer", "serves as", "it's worth noting", "worth noting", "dive in", "dive into", "deep dive", "in today's", "unlock", "elevate", "embark", "navigate the", "landscape", "realm", "robust", "leverage", "harness", "empower", "supercharge", "at the end of the day", "the power of", "whether you're", "look no further", "buckle up"],
+     "reason": "Stock words people don't say out loud. Use the plain word: 'is' for 'serves as', 'use' for 'leverage'."},
+    {"id": "dashes", "severity": "block", "kind": "max_per_scene", "chars": ["—", "–", " - "], "max": 1,
+     "reason": "Dashes show up in the captions and read as written text. Make the pause with a full stop, a comma or an ellipsis. One dash a scene at most."},
+    {"id": "unicode", "severity": "block", "kind": "chars", "chars": ["→", "≈", "─", "•", "✅"],
+     "reason": "Arrows, bullets and emoji are spoken oddly or not at all."},
+    {"id": "triad", "severity": "warn", "kind": "per_script_regex", "max": 1,
+     "patterns": ["\\b[\\w']+(?: [\\w']+){0,3}, [\\w']+(?: [\\w']+){0,3}, (?:and|or) [\\w']+"],
+     "reason": "One list of three in a video is fine. A habit of them is the tell. Use two, or four, or one."},
+    {"id": "slogan-ending", "severity": "warn", "kind": "last_sentence",
+     "pattern": "^(that'?s|this is|it'?s|and that'?s|here'?s) [^.?!]{0,45}[.!]$",
+     "reason": "A short slogan to close a scene ('That's tracking without the busywork.') sounds written. End on the actual point."},
+    {"id": "sentence-length", "severity": "warn", "kind": "avg_sentence_words", "max": 18,
+     "reason": "Spoken sentences are short. One idea each."},
+    {"id": "contractions", "severity": "warn", "kind": "contraction_rate", "min_per_words": 40,
+     "reason": "People talk in contractions: it's, you'll, don't. Fewer than one per 40 words sounds read off a page."},
+    {"id": "hook-length", "severity": "warn", "kind": "first_scene_words", "max": 40,
+     "reason": "The hook is the first few seconds: a claim and a promise. Over 40 words it stops being a hook."},
+    {"id": "hook-needs-payoff", "severity": "warn", "kind": "beat_pairs", "if": "hook", "then": "payoff",
+     "reason": "A hook opens a loop ('you'll watch a captain do it in under two minutes'). A scene marked payoff closes it."},
+    {"id": "ends-on-close", "severity": "warn", "kind": "last_beat", "beat": "close",
+     "reason": "The last scene is the close: one thing to do, or what you'd build next."}
+  ]
+}
